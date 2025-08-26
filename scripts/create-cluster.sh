@@ -1,6 +1,7 @@
 # create the k3d cluster
 k3d cluster create local-k8s --servers 1 --agents 3 --k3s-arg "--disable=traefik@server:0" --wait
 
+# determine loadbalancer ingress range
 cidr_block=$(docker network inspect $cluster_name | jq '.[0].IPAM.Config[0].Subnet' | tr -d '"')
 for cluster_name in $(docker network list --format "{{ .Name}}" | grep k3d); do
 
