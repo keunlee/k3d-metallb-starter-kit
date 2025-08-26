@@ -1,3 +1,4 @@
+k3d cluster create local-k8s --servers 1 --agents 3 --k3s-arg "--disable=traefik@server:0" --wait
 
 for cluster_name in $(docker network list --format "{{ .Name}}" | grep k3d); do
 
